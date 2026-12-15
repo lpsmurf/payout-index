@@ -1,0 +1,337 @@
+:root {
+  --surface: #ffffff;
+  --text: #191919;
+  --text-2: #666666;
+  --rule: #e6e6e6;
+  --series: #257de0;
+  --up: #008a17;
+  --down: #c62828;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #191919;
+    --text: #efefef;
+    --text-2: #9c9c9c;
+    --rule: #333333;
+    --series: #338ced;
+    --up: #3ccf55;
+    --down: #ff7b7b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font:
+    16px / 1.55 Georgia,
+    "Times New Roman",
+    serif;
+}
+
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+h1,
+h2,
+h3,
+.kicker,
+table,
+button,
+footer,
+.muted,
+.banner {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  margin: 0.2rem 0 1rem;
+}
+
+h2 {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+}
+
+.kicker {
+  color: var(--series);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.lede {
+  font-size: 1.2rem;
+}
+
+.muted {
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.up {
+  color: var(--up);
+}
+
+.down {
+  color: var(--down);
+}
+
+.banner {
+  background: #fff4d6;
+  color: #5a4200;
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+a {
+  color: var(--series);
+}
+
+.source {
+  display: inline-block;
+  margin-left: 0.15rem;
+  font-size: 0.75rem;
+  vertical-align: super;
+}
+
+.source summary {
+  cursor: pointer;
+  list-style: none;
+  color: var(--text-2);
+}
+
+.source[open] {
+  display: block;
+  vertical-align: baseline;
+  border-left: 2px solid var(--rule);
+  padding-left: 0.5rem;
+  margin: 0.3rem 0;
+  font-family: system-ui, sans-serif;
+}
+
+.source code {
+  overflow-wrap: anywhere;
+}
+
+.source ul {
+  margin: 0.2rem 0;
+  padding-left: 1rem;
+}
+
+.params {
+  color: var(--text-2);
+  word-break: break-all;
+}
+
+.chart {
+  margin: 1.5rem 0 0.5rem;
+}
+
+.toggle {
+  border: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.toggle button {
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  cursor: pointer;
+}
+
+.toggle button[aria-pressed="true"] {
+  border-color: var(--series);
+  color: var(--series);
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.panel h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  height: 220px;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.bar-col {
+  all: unset;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  outline: none;
+}
+
+.bar {
+  width: 56%;
+  max-width: 72px;
+  min-height: 2px;
+  background: var(--series);
+  border-radius: 4px 4px 0 0;
+}
+
+.bar-value {
+  font:
+    600 0.85rem system-ui,
+    sans-serif;
+  margin-bottom: 0.25rem;
+}
+
+.bar-label {
+  width: 100%;
+  text-align: center;
+  position: absolute;
+  top: 100%;
+  margin-top: 0.3rem;
+  font:
+    0.8rem system-ui,
+    sans-serif;
+  color: var(--text-2);
+}
+
+.tip {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  z-index: 2;
+  width: max-content;
+  max-width: 220px;
+  background: var(--text);
+  color: var(--surface);
+  font:
+    0.8rem / 1.3 system-ui,
+    sans-serif;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+}
+
+.bar-col:hover .tip,
+.bar-col:focus .tip {
+  display: block;
+}
+
+.attribution {
+  margin-top: 2.2rem;
+  font:
+    0.8rem system-ui,
+    sans-serif;
+  color: var(--text-2);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.board {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.board th,
+.board td {
+  text-align: left;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.board th button {
+  all: unset;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.flag {
+  margin-left: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--text-2);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+}
+
+.listings {
+  padding-left: 1.1rem;
+}
+
+footer {
+  margin-top: 3rem;
+  font-size: 0.85rem;
+  color: var(--text-2);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+code {
+  overflow-wrap: anywhere;
+}
+
+/* Phones: tighter page margins and a lede that doesn't dominate the screen. */
+@media (max-width: 480px) {
+  main {
+    padding: 1.25rem 1rem 3rem;
+  }
+
+  .lede {
+    font-size: 1.05rem;
+  }
+
+  .bars {
+    height: 180px;
+  }
+
+  .bar-value {
+    font-size: 0.75rem;
+  }
+}
+
+.board.kv td {
+  white-space: normal;
+}
+
+/* Keep the token name in view while the leaderboard scrolls sideways on small screens. */
+.board:not(.kv) tr > :first-child {
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+}
