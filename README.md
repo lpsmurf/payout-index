@@ -3,9 +3,15 @@
 What Superteam rewards paid in tokens were worth at the deadline, at payout and at the latest snapshot.
 
 **Track:** Analytics, Data & Media · Long Tail hackathon (CoinGecko API × Superteam)
-**Live:** {URL} · **Demo video (≤ 3 min):** {URL}
+**Live:** https://payout-index.vercel.app · **Code:** https://github.com/lpsmurf/payout-index · **Demo video (≤ 3 min):** coming soon
 
-{2–4 screenshots or GIFs}
+<p align="center">
+  <img src="./docs/assets/screen-home.png" alt="Payout Index: what Superteam token rewards were worth at the deadline, at announcement and at the snapshot" width="880" />
+</p>
+<p align="center">
+  <img src="./docs/assets/screen-more.png" alt="Payout Index: the payout tokens and listings behind the totals" width="430" />
+  <img src="./docs/assets/screen-detail.png" alt="Payout Index: how the numbers are calculated" width="430" />
+</p>
 
 ## What it does
 Values every Superteam Earn reward paid in a token other than a stablecoin at three points: the
